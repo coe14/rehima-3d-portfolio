@@ -3,15 +3,15 @@
 import { motion } from "framer-motion";
 
 import ParticlesContainer from "@/components/ParticlesContainer";
-import Link from "next/link";
+import ProjectsBtn from "@/components/ProjectsBtn";
 import Avatar from "@/components/Avatar";
 import { fadeIn } from "@/variants";
 
 const Home = () => {
   return (
-    <div className="bg-primary/40 h-full overflow-y-auto">
-      <div className="w-full h-full bg-linear-to-r from-primary/10 via-black/30 to-black/10">
-        <div className="text-center flex flex-col justify-center py-32 xl:text-left h-full container mx-auto">
+    <div className="bg-primary/60 h-full overflow-y-auto">
+      <div className="w-full min-h-full bg-linear-to-r from-primary/10 via-black/30 to-black/10">
+        <div className="text-center flex flex-col justify-center py-32 xl:pt-40 xl:text-left min-h-dvh container mx-auto">
           <motion.h1
             variants={fadeIn("down", 0.2)}
             initial="hidden"
@@ -33,12 +33,27 @@ const Home = () => {
             Open to opportunity
           </motion.p>
 
-          <Link href="/work" className="self-center xl:self-start bg-[#F6F0E6] text-primary px-7 py-3 rounded-full hover:bg-accent">
-            View projects
-          </Link>
+          <div className="flex justify-center xl:hidden relative">
+            <ProjectsBtn />
+          </div>
+          <motion.div
+            variants={fadeIn("down", 0.4)}
+            initial="hidden"
+            animate="show"
+            exit="hidden"
+            className="hidden xl:flex"
+          >
+            <ProjectsBtn />
+          </motion.div>
         </div>
       </div>
       <div className="w-7xl h-full absolute right-0 bottom-0 pointer-events-none">
+        <div
+          role="img"
+          className="bg-none xl:bg-explosion xl:bg-cover xl:bg-right xl:bg-no-repeat w-full h-full absolute mix-blend-color-dodge translate-z-0"
+          aria-hidden
+        />
+
         <ParticlesContainer />
 
         <motion.div

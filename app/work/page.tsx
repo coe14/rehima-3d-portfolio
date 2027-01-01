@@ -1,3 +1,4 @@
+import Circles from "@/components/Circles";
 import Bulb from "@/components/Bulb";
 
 const projects = [
@@ -10,7 +11,8 @@ const projects = [
 
 export default function Work() {
   return (
-    <main className="h-full overflow-y-auto flex flex-col px-6 py-32">
+    <main className="bg-primary/30 h-full overflow-y-auto flex flex-col px-6 py-32">
+      <Circles />
       <section className="relative z-10 w-full max-w-2xl mx-auto my-auto space-y-5 md:text-xl">
         <h1 className="h2">Selected projects</h1>
         <ol>
@@ -19,7 +21,7 @@ export default function Work() {
               <span className="text-accent text-sm">0{index + 1}</span>
               {url ? (
                 <a href={url} className="flex flex-1 items-center justify-between hover:underline">
-                  {name}<span className="text-sm text-[#D9C8B0]">Visit site</span>
+                  {name}<span className="text-sm text-white/60">Visit site</span>
                 </a>
               ) : name}
             </li>

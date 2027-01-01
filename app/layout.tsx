@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Sora } from "next/font/google";
 import { Toaster } from "react-hot-toast";
 
 import Header from "@/components/Header";
@@ -6,6 +7,14 @@ import Nav from "@/components/Nav";
 import TopLeftImg from "@/components/TopLeftImg";
 
 import "./globals.css";
+
+const sora = Sora({
+  subsets: ["latin"],
+  variable: "--font-sora-family",
+  weight: ["100", "200", "300", "400", "500", "600", "700", "800"],
+});
+
+export const viewport: Viewport = { themeColor: "#f13024" };
 
 export const metadata: Metadata = {
   title: "Rehima Yesuf | Software Engineer",
@@ -21,7 +30,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="h-full">
       <body
-        className={`font-sora page bg-site text-[#F6F0E6] bg-cover bg-no-repeat relative`}
+        className={`${sora.variable} font-sora page bg-site text-white bg-cover bg-no-repeat relative`}
       >
         <TopLeftImg />
         <Nav />
@@ -32,7 +41,7 @@ export default function RootLayout({
             position="top-center"
             toastOptions={{
               style: {
-                background: "#684B3A",
+                background: "#393a47",
                 color: "#fff",
                 border: "1px solid rgba(255, 255, 255, 0.2)",
               },
