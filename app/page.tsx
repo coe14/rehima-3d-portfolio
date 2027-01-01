@@ -19,7 +19,7 @@ const Home = () => {
             exit="hidden"
             className="h1"
           >
-            Rehima Yesuf<br />
+            Rehima Yesuf <br />
             <span className="text-accent">Software Engineer</span>
           </motion.h1>
 
@@ -33,15 +33,12 @@ const Home = () => {
             Open to opportunity
           </motion.p>
 
-          <div className="flex justify-center xl:hidden relative">
-            <ProjectsBtn />
-          </div>
           <motion.div
             variants={fadeIn("down", 0.4)}
             initial="hidden"
             animate="show"
             exit="hidden"
-            className="hidden xl:flex"
+            className="flex justify-center xl:justify-start"
           >
             <ProjectsBtn />
           </motion.div>
@@ -62,7 +59,7 @@ const Home = () => {
           animate="show"
           exit="hidden"
           transition={{ duration: 1, ease: "easeInOut" }}
-          className="w-[32vw] max-w-120 absolute top-1/2 -translate-y-1/2 right-[13%]"
+          className="hidden xl:block absolute bottom-0 right-[7%] w-[min(43vw,76dvh,42rem)]"
         >
           <Avatar />
         </motion.div>

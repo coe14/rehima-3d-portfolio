@@ -1,18 +1,14 @@
 import Image from "next/image";
 
-const Avatar = () => {
+export default function Avatar() {
   return (
-    <div className="hidden xl:flex xl:max-w-none pointer-events-none select-none">
-      <Image
-        src="/avatar.svg"
-        alt=""
-        width={400}
-        height={400}
-        className="w-full h-auto"
-        preload
-      />
-    </div>
+    <Image
+      src="/hero-ry.svg"
+      alt=""
+      width={640}
+      height={720}
+      className="w-full h-auto select-none"
+      loading="eager"
+    />
   );
-};
-
-export default Avatar;
+}

@@ -9,12 +9,19 @@ const links = [
 
 export default function Socials() {
   return (
-    <div className="flex items-center gap-x-5 text-lg">
+    <div className="flex items-center gap-3 lg:gap-5 text-xl">
       {links.map(([label, Icon, href]) => (
-        <a key={href} href={href} title={label}
-          className={label === "GitHub" ? "bg-accent rounded-full p-1.25 hover:text-white" : "hover:text-accent transition-all duration-300"}>
-          <Icon aria-hidden />
-          <span className="sr-only">{label}</span>
+        <a
+          key={href}
+          href={href}
+          title={label}
+          aria-label={label}
+          className="grid size-11 shrink-0 place-items-center rounded-full transition-colors hover:text-accent focus-visible:outline-accent"
+        >
+          <Icon
+            aria-hidden
+            className={label === "GitHub" ? "size-8 rounded-full bg-accent p-1.5 text-white" : undefined}
+          />
         </a>
       ))}
     </div>
