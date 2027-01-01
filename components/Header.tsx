@@ -5,16 +5,17 @@ import Socials from "@/components/Socials";
 
 const Header = () => {
   return (
-    <header className="absolute z-30 w-full items-center px-16 xl-px-0 xl:h-22.5">
+    <header className="absolute z-30 w-full items-center px-2 lg:px-14 xl:h-22.5">
       <div className="container mx-auto">
-        <div className="flex flex-col lg:flex-row justify-between items-center gap-y-6 py-8">
+        <div className="flex flex-col lg:flex-row justify-between items-center gap-y-2 py-4">
           <Link prefetch href="/">
             <Image
               src="/logo.svg"
-              alt="logo"
+              alt="Rehima Yesuf home"
               width={220}
               height={48}
-              priority
+              className="w-55 h-auto"
+              preload
             />
           </Link>
 

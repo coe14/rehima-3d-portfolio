@@ -1,54 +1,32 @@
-"use client";
-
-import { motion } from "framer-motion";
-
 import Bulb from "@/components/Bulb";
-import Circles from "@/components/Circles";
-import WorkSlider from "@/components/WorkSlider";
-import { fadeIn } from "@/variants";
 
-const Work = () => {
+const projects = [
+  { name: "AfyaHome Care", url: "https://afya-delta.vercel.app" },
+  { name: "HUDHUD Restaurant" },
+  { name: "HASIB" },
+  { name: "Wahat Al-Yarmook", url: "https://wahat-alyarmook-theta.vercel.app" },
+  { name: "Merchant Pulse" },
+];
+
+export default function Work() {
   return (
-    <div className="h-full bg-primary/30 py-36 flex items-center">
-      <Circles />
-      <div className="container mx-auto">
-        <div className="flex flex-col xl:flex-row gap-x-8">
-          <div className="text-center flex xl:w-[30vw] flex-col lg:text-left mb-4 xl:mb-0">
-            <motion.h2
-              variants={fadeIn("up", 0.2)}
-              initial="hidden"
-              animate="show"
-              exit="hidden"
-              className="h2 xl:mt-12"
-            >
-              My work <span className="text-accent">.</span>
-            </motion.h2>
-            <motion.p
-              variants={fadeIn("up", 0.4)}
-              initial="hidden"
-              animate="show"
-              exit="hidden"
-              className="mb-4 max-w-100 mx-auto lg:mx-0"
-            >
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Tenetur
-              tempora eligendi, quisquam tempore sint reiciendis.
-            </motion.p>
-          </div>
-
-          <motion.div
-            variants={fadeIn("down", 0.6)}
-            initial="hidden"
-            animate="show"
-            exit="hidden"
-            className="w-full xl:max-w-[65%]"
-          >
-            <WorkSlider />
-          </motion.div>
-        </div>
-      </div>
+    <main className="h-full overflow-y-auto flex flex-col px-6 py-32">
+      <section className="relative z-10 w-full max-w-2xl mx-auto my-auto space-y-5 md:text-xl">
+        <h1 className="h2">Selected projects</h1>
+        <ol>
+          {projects.map(({ name, url }, index) => (
+            <li key={name} className="flex gap-5 items-center border-t border-white/20 py-4">
+              <span className="text-accent text-sm">0{index + 1}</span>
+              {url ? (
+                <a href={url} className="flex flex-1 items-center justify-between hover:underline">
+                  {name}<span className="text-sm text-[#D9C8B0]">Visit site</span>
+                </a>
+              ) : name}
+            </li>
+          ))}
+        </ol>
+      </section>
       <Bulb />
-    </div>
+    </main>
   );
-};
-
-export default Work;
+}

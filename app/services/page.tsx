@@ -1,54 +1,14 @@
-"use client";
-
-import { motion } from "framer-motion";
-
-import Bulb from "@/components/Bulb";
-import Circles from "@/components/Circles";
-import ServiceSlider from "@/components/ServiceSlider";
-import { fadeIn } from "@/variants";
-
-const Services = () => {
+export default function Services() {
   return (
-    <div className="h-full bg-primary/30 py-36 flex items-center">
-      <Circles />
-      <div className="container mx-auto">
-        <div className="flex flex-col xl:flex-row gap-x-8">
-          <div className="text-center flex xl:w-[30vw] flex-col lg:text-left mb-4 xl:mb-0">
-            <motion.h2
-              variants={fadeIn("up", 0.2)}
-              initial="hidden"
-              animate="show"
-              exit="hidden"
-              className="h2 xl:mt-8"
-            >
-              My services <span className="text-accent">.</span>
-            </motion.h2>
-            <motion.p
-              variants={fadeIn("up", 0.4)}
-              initial="hidden"
-              animate="show"
-              exit="hidden"
-              className="mb-4 max-w-100 mx-auto lg:mx-0"
-            >
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Tenetur
-              tempora eligendi, quisquam tempore sint reiciendis.
-            </motion.p>
-          </div>
+    <main className="h-full overflow-y-auto flex flex-col px-6 py-32">
+      <section className="relative z-10 w-full max-w-2xl mx-auto my-auto space-y-5 md:text-xl">
+        <h1 className="h2">What I do</h1>
+        <h2 className="text-xl">Web development</h2>
+        <p>I build responsive interfaces that make information easy to find on phones and desktops.</p>
+        <h2 className="text-xl">Application development</h2>
+        <p>I connect interfaces to data and design workflows around the tasks people need to complete.</p>
+      </section>
 
-          <motion.div
-            variants={fadeIn("down", 0.6)}
-            initial="hidden"
-            animate="show"
-            exit="hidden"
-            className="w-full xl:max-w-[65%]"
-          >
-            <ServiceSlider />
-          </motion.div>
-        </div>
-      </div>
-      <Bulb />
-    </div>
+    </main>
   );
-};
-
-export default Services;
+}

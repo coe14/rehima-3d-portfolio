@@ -309,7 +309,7 @@ const Contact = () => {
               <ContactForm />
             </GoogleReCaptchaProvider>
           ) : (
-            <p className="text-center">Contact form is currently unavailable.</p>
+            <a className="text-center underline underline-offset-4" href="mailto:rehimayesuf49@gmail.com">rehimayesuf49@gmail.com</a>
           )}
         </div>
       </div>
