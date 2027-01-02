@@ -1,13 +1,6 @@
 import Circles from "@/components/Circles";
 import Bulb from "@/components/Bulb";
-
-const projects = [
-  { name: "AfyaHome Care", url: "https://afya-delta.vercel.app" },
-  { name: "HUDHUD Restaurant" },
-  { name: "HASIB" },
-  { name: "Wahat Al-Yarmook", url: "https://wahat-alyarmook-theta.vercel.app" },
-  { name: "Merchant Pulse" },
-];
+import { projects } from "@/lib/projects";
 
 export default function Work() {
   return (
