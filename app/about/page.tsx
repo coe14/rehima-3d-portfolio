@@ -8,11 +8,13 @@ import { projects } from "@/lib/projects";
 import styles from "./about.module.css";
 
 const stats = [
-  { end: 10, suffix: "", label: "Years of experience." },
-  { end: 3, suffix: "+", label: "Satisfied clients." },
-  { end: 10, suffix: "+", label: "Finished projects." },
-  { end: 15, suffix: "+", label: "Open-source & builds." },
+  { value: 4, label: "YEAR OF STUDY" },
+  { value: 3, suffix: "+", label: "PROJECTS BUILT" },
+  { value: "MERN", label: "PRIMARY STACK" },
+  { value: "\u221e", label: "PASSION FOR LEARNING" },
 ];
+
+const twoDigits = (value: number) => String(value).padStart(2, "0");
 
 function Statistics() {
   const row = useRef<HTMLDListElement>(null);
@@ -21,18 +23,28 @@ function Statistics() {
 
   return (
     <dl ref={row} className="mt-9 grid grid-cols-2 gap-y-6 sm:grid-cols-4">
-      {stats.map(({ end, suffix, label }) => (
+      {stats.map(({ value, suffix = "", label }) => (
         <div key={label} className={styles.stat}>
           <dt className="text-xs leading-5 text-white/75">{label}</dt>
-          <dd className="order-first text-4xl font-bold tabular-nums text-accent">
-            <span className="sr-only">{end}{suffix}</span>
-            <span aria-hidden>
-              {visible && reduced === false ? (
-                <CountUp end={end} duration={1.6} suffix={suffix} />
-              ) : (
-                <>{reduced ? end : 0}{suffix}</>
-              )}
-            </span>
+          <dd className="order-first text-3xl sm:text-4xl lg:text-[clamp(1.5rem,2.4vw,2.25rem)] font-bold tabular-nums text-accent">
+            {typeof value === "string" ? value : (
+              <>
+                <span className="motion-safe:sr-only">{twoDigits(value)}{suffix}</span>
+                <span aria-hidden className="motion-reduce:hidden">
+                  {visible && reduced === false ? (
+                    <CountUp
+                      end={value}
+                      duration={0.6}
+                      formattingFn={twoDigits}
+                      easingFn={(time, start, change, duration) =>
+                        start + change * (1 - (1 - time / duration) ** 2)
+                      }
+                    />
+                  ) : "00"}
+                  {suffix}
+                </span>
+              </>
+            )}
           </dd>
         </div>
       ))}
